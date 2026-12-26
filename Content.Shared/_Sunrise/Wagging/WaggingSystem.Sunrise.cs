@@ -9,18 +9,15 @@ namespace Content.Shared.Wagging;
 public sealed partial class WaggingSystem
 {
     /// <summary>
-    /// Пытается переключить состояние виляния хвостом с учётом фактического состояния надетых маркировок.
+    /// Переключает состояние виляния хвостом с учётом фактического состояния надетых маркировок.
     /// </summary>
     /// <param name="ent">Сущность с компонентом виляния.</param>
     /// <param name="desired">Целевое состояние виляния или null для инверсии.</param>
-    /// <param name="result">Результат выполнения операции.</param>
-    /// <returns>Возвращает true, если обработка выполнена в расширении Sunrise.</returns>
-    private bool TryToggleSunriseWagging(Entity<WaggingComponent?> ent, bool? desired, out bool result)
+    /// <returns>Возвращает true, если состояние виляния было успешно изменено.</returns>
+    private bool TryToggleSunriseWagging(Entity<WaggingComponent?> ent, bool? desired)
     {
-        result = false;
-
         if (!Resolve(ent, ref ent.Comp))
-            return true;
+            return false;
 
         if (!_visualBody.TryGatherMarkingsData(ent.Owner,
                 [ent.Comp.Layer],
@@ -28,11 +25,11 @@ public sealed partial class WaggingSystem
                 out _,
                 out var applied))
         {
-            return true;
+            return false;
         }
 
         if (!applied.TryGetValue(ent.Comp.Organ, out var markingsSet))
-            return true;
+            return false;
 
         var isCurrentlyWagging = false;
         foreach (var (_, layerMarkings) in markingsSet)
@@ -52,7 +49,7 @@ public sealed partial class WaggingSystem
 
         var targetWagging = desired ?? !isCurrentlyWagging;
         if (targetWagging == isCurrentlyWagging && ent.Comp.Wagging == targetWagging)
-            return true;
+            return false;
 
         var anyChanged = false;
         markingsSet = markingsSet.ShallowClone();
@@ -98,7 +95,7 @@ public sealed partial class WaggingSystem
                 DirtyField(ent, nameof(WaggingComponent.Wagging));
             }
 
-            return true;
+            return false;
         }
 
         ent.Comp.Wagging = targetWagging;
@@ -109,7 +106,6 @@ public sealed partial class WaggingSystem
             [ent.Comp.Organ] = markingsSet
         });
 
-        result = true;
         return true;
     }
 }
