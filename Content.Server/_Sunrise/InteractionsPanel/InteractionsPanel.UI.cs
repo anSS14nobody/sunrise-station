@@ -55,22 +55,6 @@ public partial class InteractionsPanel
         ent.Comp.CurrentTarget = null;
         Dirty(ent);
     }
-
-    private void OnOpenInteractionsPanel(OpenInteractionsPanelEvent ev, EntitySessionEventArgs args)
-    {
-        if (args.SenderSession.AttachedEntity is not { } user ||
-            !TryComp<UserInterfaceComponent>(user, out var uiComp))
-            return;
-
-        var target = GetEntity(ev.Target);
-        if (!Exists(target) || !HasComp<InteractionsComponent>(target) ||
-            _mobState.IsIncapacitated(user) || _mobState.IsIncapacitated(target) ||
-            !_actionBlocker.CanInteract(user, target))
-            return;
-
-        OpenUI((user, uiComp), target);
-    }
-
     private void OpenUI(Entity<UserInterfaceComponent?> user, EntityUid target)
     {
         if (TryComp<InteractionsComponent>(user, out var interactions))
