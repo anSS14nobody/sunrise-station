@@ -9,9 +9,6 @@
   text: /ServerInfo/Guidebook/_Sunrise/SpaceStation14.xml
 
 - type: !PartialOnly guideEntry
-  id: DefaultRuleset
-
-- type: !PartialOnly guideEntry
   id: Jobs
   text: /ServerInfo/Guidebook/_Sunrise/Jobs.xml
 
@@ -283,9 +280,6 @@
 - type: !PartialOnly guideEntry
   id: Forensics
   text: /ServerInfo/Guidebook/_Sunrise/Security/Forensics.xml
-
-- type: !PartialOnly guideEntry
-  id: DefaultRuleset
 
 - type: !PartialOnly guideEntry
   id: BarsAndCookiesRecipes
