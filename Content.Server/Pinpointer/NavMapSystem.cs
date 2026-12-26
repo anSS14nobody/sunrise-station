@@ -256,11 +256,11 @@ public sealed partial class NavMapSystem : SharedNavMapSystem
     }
 
     private (int NewVal, NavMapChunk Chunk) RefreshTileEntityContents(EntityUid uid,
-            NavMapComponent component,
-            MapGridComponent mapGrid,
-            Vector2i chunkOrigin,
-            Vector2i tile,
-            bool setFloor)
+        NavMapComponent component,
+        MapGridComponent mapGrid,
+        Vector2i chunkOrigin,
+        Vector2i tile,
+        bool setFloor)
     {
         var relative = SharedMapSystem.GetChunkRelative(tile, ChunkSize);
         var chunk = EnsureChunk(component, chunkOrigin);
