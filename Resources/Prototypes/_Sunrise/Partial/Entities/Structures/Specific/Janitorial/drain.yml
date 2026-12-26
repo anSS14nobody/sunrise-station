@@ -1,0 +1,6 @@
+- type: !PartialOnly entity
+  id: FloorDrain
+  components:
+  - type: Construction
+    graph: SunriseFloorDrain
+    node: drain

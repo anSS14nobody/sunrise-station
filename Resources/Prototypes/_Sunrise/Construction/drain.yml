@@ -1,0 +1,35 @@
+- type: constructionGraph
+  id: SunriseFloorDrain
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: drain
+      steps:
+      - material: MetalRod
+        amount: 4
+        doAfter: 2
+  - node: drain
+    entity: FloorDrain
+    edges:
+    - to: start
+      steps:
+      - tool: Cutting
+        doAfter: 2
+      completed:
+      - !type:SpawnPrototype
+        prototype: PartRodMetal1
+        amount: 2
+      - !type:DeleteEntity {}
+
+- type: construction
+  id: SunriseFloorDrain
+  graph: SunriseFloorDrain
+  startNode: start
+  targetNode: drain
+  category: construction-category-structures
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileNotBlocked
