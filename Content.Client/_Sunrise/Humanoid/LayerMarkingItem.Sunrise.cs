@@ -13,6 +13,7 @@ public sealed partial class LayerMarkingItem
 {
     private List<MarkingEffectSelectorSliders>? _sunriseEffectSliders;
     private bool _updatingSunriseEffectFromUi;
+    
     /// <summary>
     /// Пытается сформировать текстуры превью маркировки с разворотом в профиль для хвостов.
     /// </summary>
