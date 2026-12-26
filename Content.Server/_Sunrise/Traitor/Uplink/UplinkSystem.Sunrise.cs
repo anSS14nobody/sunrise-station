@@ -153,7 +153,6 @@ public sealed partial class UplinkSystem
         codephrase = GenerateHeadsetCodephrase();
         var headsetUplink = EnsureComp<HeadsetUplinkComponent>(headset.Value);
         headsetUplink.Codephrase = codephrase;
-        Dirty(headset.Value, headsetUplink);
 
         if (_inventorySystem.TryGetSlotEntity(user, "ears", out var equippedEar) && equippedEar == headset.Value)
         {
@@ -162,6 +161,7 @@ public sealed partial class UplinkSystem
 
         return true;
     }
+
 
     /// <summary>
     /// Выдаёт аплинк с учётом выбранного игроком носителя (КПК, гарнитура, имплант или случайно).

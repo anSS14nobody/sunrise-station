@@ -72,7 +72,6 @@ public sealed partial class HeadsetUplinkSystem : EntitySystem
         }
 
         ent.Comp.IsUnlocked = false;
-        Dirty(ent);
     }
 
     private void OnBoundUiMessageAttempt(Entity<HeadsetUplinkComponent> ent, ref BoundUserInterfaceMessageAttempt args)
@@ -110,7 +109,6 @@ public sealed partial class HeadsetUplinkSystem : EntitySystem
 
         args.Cancelled = true;
         headsetUplink.IsUnlocked = !headsetUplink.IsUnlocked;
-        Dirty(component.Headset, headsetUplink);
 
         if (headsetUplink.IsUnlocked)
         {

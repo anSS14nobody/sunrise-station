@@ -26,7 +26,6 @@ public sealed partial class TraitorRuleSystem
     private static readonly ProtoId<LoadoutPrototype> LoadoutUplinkHeadsetId = "SunriseTraitorUplinkHeadset";
     private static readonly ProtoId<LoadoutPrototype> LoadoutUplinkImplantId = "SunriseTraitorUplinkImplant";
     private static readonly ProtoId<LoadoutPrototype> LoadoutUplinkRandomId = "SunriseTraitorUplinkRandom";
-    private static readonly FixedPoint2 ImplantUplinkPenalty = 2;
 
     private UplinkSystem.TraitorUplinkCarrier GetSelectedUplinkCarrier(EntityUid traitor, EntityUid mindId)
     {
