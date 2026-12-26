@@ -54,9 +54,7 @@ public sealed partial class WaggingSystem
         if (targetWagging == isCurrentlyWagging && ent.Comp.Wagging == targetWagging)
             return true;
 
-        ent.Comp.Wagging = targetWagging;
-        DirtyField(ent, nameof(WaggingComponent.Wagging));
-
+        var anyChanged = false;
         markingsSet = markingsSet.ShallowClone();
         foreach (var (layers, _) in markingsSet)
         {
@@ -81,15 +79,30 @@ public sealed partial class WaggingSystem
                         : currentMarkingId;
                 }
 
-                if (!ProtoMan.HasIndex<MarkingPrototype>(newMarkingId))
-                {
-                    Log.Warning($"{ToPrettyString(ent):ent} tried toggling wagging but {newMarkingId} marking doesn't exist");
+                if (newMarkingId == currentMarkingId.Id)
                     continue;
-                }
+
+                if (!ProtoMan.HasIndex<MarkingPrototype>(newMarkingId))
+                    continue;
 
                 layerMarkings[i] = layerMarkings[i].DeepClone() with { MarkingId = newMarkingId };
+                anyChanged = true;
             }
         }
+
+        if (!anyChanged)
+        {
+            if (ent.Comp.Wagging)
+            {
+                ent.Comp.Wagging = false;
+                DirtyField(ent, nameof(WaggingComponent.Wagging));
+            }
+
+            return true;
+        }
+
+        ent.Comp.Wagging = targetWagging;
+        DirtyField(ent, nameof(WaggingComponent.Wagging));
 
         _visualBody.ApplyMarkings(ent, new()
         {
