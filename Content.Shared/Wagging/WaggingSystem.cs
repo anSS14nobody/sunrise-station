@@ -122,6 +122,7 @@ public sealed partial class WaggingSystem : EntitySystem
             for (var i = 0; i < layerMarkings.Count; i++)
             {
                 var currentMarkingId = layerMarkings[i].MarkingId;
+                
                 string newMarkingId;
                 if (ent.Comp.Wagging)
                 {
