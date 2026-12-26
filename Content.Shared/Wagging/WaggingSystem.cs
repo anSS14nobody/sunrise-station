@@ -119,6 +119,7 @@ public sealed partial class WaggingSystem : EntitySystem
             markingsSet[layers] = markingsSet[layers].ShallowClone();
             var layerMarkings = markingsSet[layers];
 
+            
             for (var i = 0; i < layerMarkings.Count; i++)
             {
                 var currentMarkingId = layerMarkings[i].MarkingId;
