@@ -87,10 +87,7 @@ public sealed partial class WaggingSystem : EntitySystem
     [PublicAPI]
     public bool TryToggleWagging(Entity<WaggingComponent?> ent, bool? desired = null)
     {
-        // Sunrise added start - переключение виляния по фактическому состоянию маркировок
-        if (TryToggleSunriseWagging(ent, desired, out var sunriseResult))
-            return sunriseResult;
-        // Sunrise added end
+        return TryToggleSunriseWagging(ent, desired); // Sunrise edit - переключение виляния по фактическому состоянию маркировок
 
         if (!Resolve(ent, ref ent.Comp))
             return false;
