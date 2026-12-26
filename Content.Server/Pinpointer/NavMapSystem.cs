@@ -300,7 +300,6 @@ public sealed partial class NavMapSystem : SharedNavMapSystem
         return (tileData, chunk);
     }
 
-
     private bool PruneEmpty(Entity<NavMapComponent> entity, NavMapChunk chunk)
     {
         foreach (var val in chunk.TileData)
