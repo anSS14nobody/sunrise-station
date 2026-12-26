@@ -273,7 +273,6 @@ public sealed partial class NavMapSystem : SharedNavMapSystem
             tileData &= FloorMask;
 
         ApplyNavMapWallMask(_mapSystem.GetTileRef(uid, mapGrid, tile).Tile, ref tileData); // Sunrise edit - применение маски стены к настроенным тайлам
-
         var enumerator = _mapSystem.GetAnchoredEntities(uid, mapGrid, tile);
         while (enumerator.MoveNext(out var ent))
         {
