@@ -286,7 +286,6 @@
 
 - type: !PartialOnly guideEntry
   id: DefaultRuleset
-  ruleEntry: false
 
 - type: !PartialOnly guideEntry
   id: BarsAndCookiesRecipes
