@@ -123,7 +123,7 @@ public sealed partial class WaggingSystem : EntitySystem
             {
                 var currentMarkingId = layerMarkings[i].MarkingId;
                 string newMarkingId;
-                
+
                 if (ent.Comp.Wagging)
                 {
                     newMarkingId = $"{currentMarkingId}{ent.Comp.Suffix}";
