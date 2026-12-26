@@ -59,10 +59,14 @@ public sealed partial class ThermalRegulatorSystem
             return;
 
         var targetHeat = MathF.Abs(diff) * capacity;
+        var mixture = _atmosphere.GetContainingMixture(uid, false);
 
         if (diff > 0f)
         {
             if (_flammableQuery.TryComp(uid, out var flammable) && flammable.OnFire)
+                return;
+
+            if (mixture != null && mixture.Temperature > regulator.NormalBodyTemperature)
                 return;
 
             var cooling = MathF.Min(targetHeat, ExtraCoolingJoules * dt);
@@ -73,8 +77,6 @@ public sealed partial class ThermalRegulatorSystem
             if (HasActiveCryoReagents(uid))
                 return;
 
-            // Отогреваем только если персонаж находится в тёплой атмосфере (не на морозе и не в вакууме)
-            var mixture = _atmosphere.GetContainingMixture(uid, false, true);
             if (mixture == null || mixture.Temperature < MinWarmingAmbientTemp)
                 return;
 
