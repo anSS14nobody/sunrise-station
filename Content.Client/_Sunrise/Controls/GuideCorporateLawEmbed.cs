@@ -127,7 +127,7 @@ public sealed partial class GuideCorporateLawEmbed : BoxContainer, IDocumentTag
                 : $"[bold]{entry.LawIdentifier}[/bold] {titleLoc}";
 
             if (entry.BaseSentence > 0)
-                titleText += $" [color=#aaaaaa]({entry.BaseSentence} мин.)[/color]";
+                titleText += " " + Loc.GetString("guide-corporate-law-base-sentence", ("minutes", entry.BaseSentence));
 
             var articleRichTitle = new RichTextLabel
             {

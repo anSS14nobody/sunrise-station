@@ -10,7 +10,6 @@
 
 - type: !PartialOnly guideEntry
   id: DefaultRuleset
-  ruleEntry: false
 
 - type: !PartialOnly guideEntry
   id: Jobs
@@ -36,9 +35,6 @@
   id: Chemicals
   text: /ServerInfo/Guidebook/_Sunrise/Chemicals.xml
 
-- type: !PartialOnly guideEntry
-  id: Chemical
-  text: /ServerInfo/Guidebook/_Sunrise/Chemicals.xml
 
 # NewPlayer
 - type: !PartialOnly guideEntry
@@ -255,10 +251,6 @@
   text: /ServerInfo/Guidebook/_Sunrise/Science/AnalysisConsole.xml
 
 - type: !PartialOnly guideEntry
-  id: UnlockingNodes
-  text: /ServerInfo/Guidebook/_Sunrise/Science/UnlockingNodes.xml
-
-- type: !PartialOnly guideEntry
   id: Robotics
   text: /ServerInfo/Guidebook/_Sunrise/Science/Robotics.xml
 
@@ -267,9 +259,6 @@
   text: /ServerInfo/Guidebook/_Sunrise/Science/Cyborgs.xml
 
 # Security
-- type: !PartialOnly guideEntry
-  id: CrimeList
-  text: /ServerInfo/Guidebook/_Sunrise/Security/CrimeList.xml
 
 - type: !PartialOnly guideEntry
   id: SpaceLaw
